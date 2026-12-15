@@ -63,7 +63,7 @@ function remarkGithubAlerts() {
 }
 
 export default defineConfig({
-  site: "https://cassini.talk",
+  site: "https://zirmeto.talk",
   base: process.env.BASE_PATH,
   integrations: [mdx(), sitemap()],
   markdown: {

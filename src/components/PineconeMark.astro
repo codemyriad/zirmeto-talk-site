@@ -1,0 +1,51 @@
+---
+// The Zirmeto mark: six arcs closing into a pinecone, with a stem. Drawn in
+// the current text colour. Inside a hovered or focused link the arcs sway in
+// turn, from the bottom up.
+interface Props {
+  class?: string;
+  style?: string;
+  label?: string;
+}
+
+const { class: className, style, label } = Astro.props;
+const parts = [
+  "M42.48 85.26 A8 8 0 0 1 57.52 85.26",
+  "M35.87 80.49 A16 16 0 0 1 64.13 80.49",
+  "M30.58 73.89 A24 24 0 0 1 69.42 73.89",
+  "M27.77 64.98 A32 32 0 0 1 72.23 64.98",
+  "M28.80 54.08 A40 40 0 0 1 71.20 54.08",
+  "M36.77 41.86 A48 48 0 0 1 63.23 41.86",
+  "M50 38 L50 31",
+];
+---
+
+<svg
+  viewBox="0 0 100 100"
+  class:list={["pinecone", className]}
+  style={style}
+  role={label ? "img" : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : "true"}
+>
+  <g transform="translate(50 50) scale(1.17) translate(-50 -58.15)" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round">
+    {parts.map((d, i) => <path d={d} style={`--i: ${i}`} />)}
+  </g>
+</svg>
+
+<style>
+  .pinecone path {
+    transform-origin: 50px 88px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(a:hover) > .pinecone path,
+    :global(a:focus-visible) > .pinecone path {
+      animation: sway 2.4s cubic-bezier(0.45, 0, 0.55, 1) calc(var(--i) * 0.16s) infinite;
+    }
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-8deg); }
+    75% { transform: rotate(8deg); }
+  }
+</style>

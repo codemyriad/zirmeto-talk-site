@@ -21,7 +21,7 @@ export const categories: Category[] = [
     title: "Getting started",
     icon: "<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"></path>",
     guides: [
-      { label: "Install cassini.talk" },
+      { label: "Install Zirmeto" },
       { label: "Make your first recording" },
       { label: "Download the speech model" },
       { label: "Allow microphone access" },
@@ -66,7 +66,7 @@ export const categories: Category[] = [
     icon: "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"></path><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"></path>",
     guides: [
       { label: "Export text or subtitles" },
-      { label: "Share a Cassini .opus file" },
+      { label: "Share a Zirmeto .opus file" },
       { label: "Open a file someone sent you" },
       { label: "Edit a passage and go back" },
     ],
@@ -87,7 +87,7 @@ export const categories: Category[] = [
 /** The article sidebar, in reading order: prev and next follow it. */
 export const sidebar: { section: string; guides: Guide[] }[] = [
   { section: "Getting started", guides: [
-    { label: "Install cassini.talk" },
+    { label: "Install Zirmeto" },
     { label: "Make your first recording" },
     { label: "Download the speech model" },
   ] },
