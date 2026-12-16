@@ -3,32 +3,35 @@ import { clock, clamp01, tfm, blr, EASE } from "./util";
 
 /** Loop length in ticks (10 ticks a second). */
 export const HERO_T = 158;
-/** The reduced-motion still: the Search stage, "attention" found. */
+/** The reduced-motion still: the Search stage, "name" found. */
 export const HERO_STILL = 130;
 
 export const steps = [
-  { id: "rec", label: "Record", from: 0, len: 52, long: "Record the conversation." },
-  { id: "trx", label: "Transcribe", from: 52, len: 52, long: "Read it back, word for word." },
-  { id: "find", label: "Search", from: 104, len: 54, long: "Find the part that mattered." },
+  { id: "rec", label: "Record", from: 0, len: 52 },
+  { id: "trx", label: "Transcribe", from: 52, len: 52 },
+  { id: "find", label: "Search", from: 104, len: 54 },
 ] as const;
 
 export const BAR_COUNT = 44;
 /** The tallest a bar gets; bars sit at this height and are clipped to their current one. */
 export const BAR_MAX = 78;
-export const sentence = "What if being productive meant paying closer attention, rather than doing more?".split(" ");
-const target = "attention";
+export const sentence = "Every word is written down. With the name of who said it.".split(" ");
+const target = "name";
+/** Index of the first word of the second speaker's turn. */
+export const TURN2 = sentence.findIndex(w => /\.$/.test(w)) + 1;
 
 let cue = 54;
 const cues = sentence.map(w => {
   const at = cue;
-  cue += Math.round((160 + 18 * w.replace(/[^A-Za-z]/g, "").length) / 100) + (/,$/.test(w) ? 3 : 0);
+  cue += Math.round((160 + 18 * w.replace(/[^A-Za-z]/g, "").length) / 100) + (/\.$/.test(w) ? 9 : /,$/.test(w) ? 3 : 0);
   return at;
 });
 const cueEnd = cue;
 const said = (at: number) => clock(Math.max(0, Math.floor((Math.min(at, cueEnd) - cues[0]) / 10)));
 export const chipAt = said(cues[sentence.findIndex(w => w.toLowerCase().indexOf(target) === 0)]);
+export const turnTimes = [said(cues[0]), said(cues[TURN2])];
 
-const typedEdge = [100, 84.2, 76.5, 69.2, 56.8, 44, 36.3, 31.1, 18.3, 5.5];
+const typedEdge = [100, 77, 55, 23, 0];
 
 /** Every bound value of the hero at loop position `h`. */
 export function hero(h: number, still: boolean): Binds {
@@ -79,7 +82,7 @@ export function hero(h: number, still: boolean): Binds {
   b.btnw = { s: { opacity: btnOn ? 1 : 0, transform: tfm(y, k), "pointer-events": btnOn ? "auto" : "none", transition: `opacity 0.35s ease, transform ${td}` } };
   b.btn = {
     s: {
-      "--btn-color": pressing ? "color-mix(in oklab, var(--color-primary), #000 16%)" : hovering ? "color-mix(in oklab, var(--color-primary), #000 7%)" : "var(--color-primary)",
+      "--btn-color": pressing ? "color-mix(in oklab, var(--color-record), #000 16%)" : hovering ? "color-mix(in oklab, var(--color-record), #000 7%)" : "var(--color-record)",
       transition: `background-color ${bd}s ease-out, border-color ${bd}s ease-out`,
     },
   };
@@ -126,11 +129,13 @@ export function hero(h: number, still: boolean): Binds {
     const ct = !hit || !typed || h < 143 ? "none" : "clip-path 0.6s cubic-bezier(0.65, 0, 0.35, 1)";
     b["wbg" + i] = { s: { "clip-path": clip, transition: ct } };
     b["wov" + i] = { s: { "clip-path": clip, transition: ct } };
-    b["wt" + i] = { s: { color: fresh ? "var(--color-primary)" : "var(--color-base-content)" } };
+    b["wt" + i] = { s: { color: fresh ? (i >= TURN2 ? "var(--color-secondary)" : "var(--color-primary)") : "var(--color-base-content)" } };
   });
 
-  b.label = { s: { opacity: between(53, 104) ? 1 : 0, transform: tfm(finding ? -10 : 0) } };
-  b.ltime = { t: said(h) };
+  [0, TURN2].forEach((first, n) => {
+    const on = h >= cues[first] - 1;
+    b["turn" + n] = { s: { opacity: !on || leaving ? 0 : swept && n === 0 ? 0.45 : 1, transform: tfm(!on ? 8 : leaving ? -10 : 0) } };
+  });
   b.pill = { s: { opacity: between(104, 144) ? 1 : 0, transform: tfm(h < 104 ? 10 : h < 144 ? 0 : -8), filter: blr(h < 144 ? 0 : 4) } };
   b.query = { t: target.slice(0, typed) };
   b.caret = { s: { opacity: !between(104, 144) ? 0 : h < 116 || Math.floor((h - 116) / 5.3) % 2 === 0 ? 1 : 0 } };

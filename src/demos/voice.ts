@@ -3,14 +3,16 @@ import { wrap, tfm, blr, EASE } from "./util";
 
 export const VOICE_STILL = 70;
 const K = 100;
-export const quote = "The best ideas usually arrive in the space between things.".split(" ");
+export const quote = "The launch date works for me.".split(" ");
 let vEnd = 5;
 const vCues = quote.map(w => {
   const at = vEnd;
   vEnd += Math.round((160 + 18 * w.replace(/[^A-Za-z]/g, "").length) / 100);
   return at;
 });
-const suggestAt = vEnd + 6;
+const reply2At = vEnd + 3;
+const reply3At = vEnd + 9;
+const suggestAt = vEnd + 17;
 const curAt = suggestAt + 7;
 const pressAt = curAt + 8;
 const releaseAt = pressAt + 1.33;
@@ -30,7 +32,11 @@ export function voice(t: number, still: boolean): Binds {
   const curOn = !still && vk >= curAt && vk < confirmAt + 3;
 
   b.va = { s: { position: vk < suggestAt ? "relative" : "absolute", ...swap(vk >= 1 && vk < suggestAt && !vOut, vk < 1) } };
-  b.vb = { s: { position: vk < suggestAt ? "absolute" : "relative", color: named ? "var(--color-accent)" : "color-mix(in oklab, var(--color-accent) 70%, transparent)", ...swap(vk >= suggestAt && !vOut, vk < suggestAt) } };
+  b.vb = { s: { position: vk < suggestAt ? "absolute" : "relative", ...swap(vk >= suggestAt && !vOut, vk < suggestAt) } };
+  b.vr2 = { s: swap(vk >= reply2At && !vOut, vk < reply2At) };
+  b.vr3 = { s: swap(vk >= reply3At && !vOut, vk < reply3At) };
+  b.va2 = { s: { position: vk < confirmAt ? "relative" : "absolute", ...swap(vk < confirmAt && !vOut, false) } };
+  b.vb2 = { s: { position: vk < confirmAt ? "absolute" : "relative", ...swap(named, vk < confirmAt) } };
   b.vq = { s: { opacity: vk < confirmAt ? 1 : 0 } };
 
   const td = vPress ? "0.09s cubic-bezier(0.3, 0, 0.2, 1)" : vk >= releaseAt && vk < confirmAt ? "0.5s cubic-bezier(0.34, 1.56, 0.64, 1)" : `0.55s ${EASE}`;
@@ -66,7 +72,7 @@ export function voice(t: number, still: boolean): Binds {
     const dl = vOut ? (i * 0.03).toFixed(2) : 0;
     b["vw" + i] = {
       s: {
-        color: shown && vk - vCues[i] < 3 ? "var(--color-accent)" : "var(--color-base-content)",
+        color: shown && vk - vCues[i] < 3 ? "var(--color-secondary)" : "var(--color-base-content)",
         opacity: !shown || vOut ? 0 : 1,
         transform: tfm(!shown ? 8 : vOut ? -8 : 0),
         filter: blr(shown && !vOut ? 0 : vOut ? 4 : 6),

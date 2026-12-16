@@ -1,5 +1,4 @@
 import type { Binds } from "./bind";
-import { clock } from "./util";
 
 export interface Sample { a: number; sp: number }
 export const SAMPLES = 110;
@@ -54,12 +53,10 @@ export class Conversation {
   }
 }
 
-/** "Record the call you're on": two lanes, frame `n` (30 a second). */
+/** "Both sides of the call": two lanes, frame `n` (30 a second). */
 export function desk(samples: Sample[], n: number, still: boolean): Binds {
   const b: Binds = {};
-  const t = n / 3;
   const fr = n % 3;
-  b.dtime = { t: clock(1100 + Math.floor(t / 10)) };
   const dx = "translateZ(0) translateX(" + (still ? 0 : (2 - fr) * 2) + "px)";
   [0, 1].forEach(sp => {
     const talking = samples.slice(0, 8).some(x => x.sp === sp && x.a > 0.15);
