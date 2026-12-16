@@ -2,7 +2,7 @@
 // Link-preview metadata (LinkedIn, Mastodon, Slack, iMessage…). Crawlers
 // require absolute URLs here; relative ones are dropped silently.
 //
-// PLACEHOLDER: cassini.talk has no share image yet (open follow-up). Until one
+// PLACEHOLDER: Zirmeto has no share image yet (open follow-up). Until one
 // is added under public/ and passed as `image`, no og:image is emitted and
 // previews fall back to a text card.
 interface Props {
@@ -24,7 +24,7 @@ const imageURL = image ? new URL(base + image, Astro.site) : null;
 <meta name="description" content={description} />
 
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="cassini.talk" />
+<meta property="og:site_name" content="Zirmeto" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />

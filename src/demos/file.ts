@@ -4,7 +4,7 @@ import { wrap, clamp01, tfm, blr } from "./util";
 export const FILE_BARS = 56;
 const fsplit = 0.45;
 const you = "var(--color-primary)";
-const sam = "var(--color-accent)";
+const sam = "var(--color-secondary)";
 const dim = "color-mix(in oklab, var(--color-base-content) 40%, transparent)";
 
 export const fileLines = [

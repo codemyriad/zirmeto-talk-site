@@ -1,14 +1,14 @@
 ---
-import SaturnMark from "./SaturnMark.astro";
+import PineconeMark from "./PineconeMark.astro";
 import { href } from "../lib/paths";
 
 ---
 
 <header id="site-header" class="site-nav fixed w-full top-0 z-50 bg-base-100/60 backdrop-blur-md nav-header">
-  <nav class="flex items-center justify-between px-5 py-3" aria-label="Main">
-    <a href={href()} class="flex items-center gap-2 text-base-content">
-      <SaturnMark detail="nav" style="display: block; height: 1.6rem; width: 2.4533rem" />
-      <span class="text-lg font-medium">cassini.talk</span>
+  <nav class="flex items-center justify-between px-4 md:px-5 py-3" aria-label="Main">
+    <a href={href()} class="flex items-center text-base-content" style="gap: 3px" aria-label="Zirmeto home">
+      <PineconeMark style="display: block; flex: none; height: 36px; width: 36px; margin: -3px 0 -3px -7px" />
+      <span class="font-semibold" style="font-size: 20px; line-height: 1.15; letter-spacing: -0.01em">zirmeto</span>
     </a>
     <div class="hidden md:flex items-center gap-6">
       <a href={href("download#source")} class="text-sm font-medium text-base-content hover:text-primary transition-colors">Source code</a>

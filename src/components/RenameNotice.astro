@@ -1,0 +1,23 @@
+<div
+  id="rename-notice"
+  hidden
+  style="display: none"
+  class="fixed left-4 right-4 bottom-4 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-[60] flex items-center justify-between gap-3 pl-4 pr-2 py-2 rounded-box border border-base-300 bg-base-200 text-sm"
+>
+  <p>Cassini talk is now Zirmeto. Same team, same apps.</p>
+  <button type="button" aria-label="Dismiss" class="btn btn-ghost btn-sm btn-square text-lg font-normal">×</button>
+</div>
+
+{/* Shown only to visitors cassini.talk redirected here with ?from=cassini. */}
+<script is:inline>
+  (() => {
+    const url = new URL(location.href);
+    if (url.searchParams.get("from") !== "cassini") return;
+    url.searchParams.delete("from");
+    history.replaceState(history.state, "", url);
+    const notice = document.getElementById("rename-notice");
+    notice.querySelector("button").addEventListener("click", () => notice.remove());
+    notice.style.display = "flex";
+    notice.hidden = false;
+  })();
+</script>
