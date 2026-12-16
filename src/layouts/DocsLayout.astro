@@ -1,6 +1,7 @@
 ---
 import Head from "../components/Head.astro";
 import Nav from "../components/Nav.astro";
+import RenameNotice from "../components/RenameNotice.astro";
 import Footer from "../components/Footer.astro";
 import { sidebar, platforms, type Guide } from "../data/help";
 import { href } from "../lib/paths";
@@ -34,6 +35,7 @@ const sideLink = "block px-2 py-1.5 text-sm rounded text-base-content/60 hover:t
   </head>
   <body class="h-full overflow-hidden flex flex-col bg-base-100 text-base-content">
     <Nav />
+    <RenameNotice />
     <div class="fixed top-[60px] left-0 right-0 h-px bg-base-300 z-40"></div>
     <div class="flex overflow-hidden" style="height: calc(100vh - 61px); margin-top: 61px;">
       <div
