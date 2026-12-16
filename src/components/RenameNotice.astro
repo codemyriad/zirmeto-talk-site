@@ -2,7 +2,7 @@
   id="rename-notice"
   hidden
   style="display: none"
-  class="fixed left-4 right-4 bottom-4 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-[60] flex items-center justify-between gap-3 pl-4 pr-2 py-2 rounded-box border border-base-300 bg-base-200 text-sm"
+  class="absolute sm:fixed top-[68px] sm:top-[66px] left-4 right-4 sm:left-auto sm:right-5 z-[51] flex items-center justify-between gap-3 pl-4 pr-2 py-2 rounded-box border border-primary/60 bg-base-300 text-base font-medium shadow-lg"
 >
   <p>Cassini talk is now Zirmeto. Same team, same apps.</p>
   <button type="button" aria-label="Dismiss" class="btn btn-ghost btn-sm btn-square text-lg font-normal">×</button>
@@ -21,3 +21,12 @@
     notice.hidden = false;
   })();
 </script>
+
+<style>
+  /* On phones the line takes its own space, so it never covers the headline. */
+  @media (max-width: 639px) {
+    #rename-notice:not([hidden]) ~ :global(main) {
+      margin-top: 4rem;
+    }
+  }
+</style>
