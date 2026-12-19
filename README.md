@@ -24,12 +24,19 @@ those files in `public/`: the deployment checks reject them. Link to their stabl
 URLs instead. The Mac download is
 `https://cassini.talk/download/mac/Cassini-talk.dmg`.
 
-Installer buttons and package links stay on `cassini.talk`. Android uses
+Stable installer buttons and package links stay on `cassini.talk`. Android uses
 `/download/android/cassini-android.apk`; Linux uses the native distribution
 package aliases under `/download/linux/`. The app release mirror publishes
 `release.json` alongside each platform's installers, so the download cards can
-show current versions, dates and sizes without rebuilding the website. GitHub
-links are reserved for the explicitly labelled source-code section.
+show current versions, dates and sizes without rebuilding the website. GitHub links lead to source code and release notes.
+
+The primary buttons on /download offer the public beta builds in
+`src/data/betas.ts`. For each update, choose the newest published, non-draft
+GitHub release with a complete installer set. Mirror each installer under
+`/download/<platform>/beta/<tag>/<original filename>` on zirmeto.talk and verify
+the public SHA-256 against the release asset before changing that platform's
+entry. Keep the date, primary size, release tag and platform links together.
+The stable metadata refresh only updates the expandable stable section.
 
 The host serves ordinary files and directory indexes from object storage.
 Astro's generated `index.html` files provide page routes. Static Assets-specific

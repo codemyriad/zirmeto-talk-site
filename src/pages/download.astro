@@ -3,8 +3,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Glyph from "../components/Glyph.astro";
 import DownloadIcon from "../components/DownloadIcon.astro";
 import NextcloudLogo from "../components/NextcloudLogo.astro";
-import { apps, metaLine, PLACEHOLDER } from "../data/apps";
-import { loadReleases } from "../lib/release-metadata.mjs";
+import { apps, PLACEHOLDER } from "../data/apps";
+import { betas } from "../data/betas";
+import { loadReleases, releaseLine } from "../lib/release-metadata.mjs";
 
 const releaseLines = await loadReleases(apps);
 
@@ -18,54 +19,61 @@ const link = "text-sm text-base-content hover:text-primary transition-colors";
   <section class="w-full max-w-7xl mx-auto px-5 md:px-10 lg:px-20 pg-hero flex flex-col items-center text-center gap-6">
     <h1 class="font-bold text-base-content" style="font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.03em">Download <span class="text-primary">Zirmeto</span></h1>
     <p class="text-lg text-base-content/60 text-balance" style="max-width: 38rem">Free and open source on every platform. Recording and transcription stay on the device you install it on.</p>
-    <p class="text-sm text-base-content/60 text-balance" style="max-width: 34rem">Zirmeto is the new name of Cassini talk. Until the renamed apps are out, these downloads install under the old name.</p>
+    <p class="text-sm text-base-content/60 text-balance" style="max-width: 34rem">Try the latest public betas below. Betas can have bugs. Back up your recordings before switching versions. Choose “Stable downloads” for the last stable release.</p>
   </section>
 
   <section class="w-full max-w-7xl mx-auto px-5 md:px-10 lg:px-20 pg-sec">
     <div class="pg-bento">
-      {apps.map((app, i) => (
-        <div
-          id={app.id}
-          data-reveal
-          data-placeholder={app.placeholder ? "true" : undefined}
-          class:list={[
-            "rounded-2xl bg-base-200 p-8 pg-card",
-            app.width === "half" ? "pg-half" : "pg-third",
-            i === apps.length - 1 && "pg-wide",
-          ]}
-        >
-          <div class="flex items-start gap-4">
-            <span class="pg-icon"><Glyph name={app.glyph} size={app.glyphSize} /></span>
-            <div>
-              <h3 class="text-xl font-bold text-base-content">{app.name}</h3>
-              <p class="text-sm text-base-content/60">{app.requirement}</p>
-            </div>
-          </div>
-          <p class="text-base text-base-content/60 leading-relaxed">{app.blurb}</p>
-          <div class="flex flex-col gap-3" style="align-self: start">
-            {app.linksStyle === "inline" ? (
-              <div class="flex flex-wrap items-center gap-4">
-                <a href={app.button.href === PLACEHOLDER ? undefined : app.button.href} class="ink-btn" aria-disabled={app.button.href === PLACEHOLDER ? "true" : undefined}>
-                  {app.button.icon === "download" ? <DownloadIcon /> : <Glyph name={app.button.icon} size={16} />}{app.button.label}
-                </a>
-                {app.links?.map(l => <a href={l.href === PLACEHOLDER ? undefined : l.href} class={link} aria-disabled={l.href === PLACEHOLDER ? "true" : undefined}>{l.label}</a>)}
+      {apps.map((app, i) => {
+        const beta = app.id === "ios" ? null : betas[app.id];
+        const base = beta ? `/download/${app.id}/beta/${beta.tag}/` : "";
+        return (
+          <div
+            id={app.id}
+            data-reveal
+            data-placeholder={app.placeholder ? "true" : undefined}
+            class:list={[
+              "rounded-2xl bg-base-200 p-8 pg-card",
+              app.width === "half" ? "pg-half" : "pg-third",
+              i === apps.length - 1 && "pg-wide",
+            ]}
+          >
+            <div class="flex items-start gap-4">
+              <span class="pg-icon"><Glyph name={app.glyph} size={app.glyphSize} /></span>
+              <div>
+                <h3 class="text-xl font-bold text-base-content">{app.name}</h3>
+                <p class="text-sm text-base-content/60">{app.requirement}</p>
               </div>
+            </div>
+            <p class="text-base text-base-content/60 leading-relaxed">{app.blurb}</p>
+            {beta ? (
+              <>
+                <div class="flex flex-wrap items-center gap-3">
+                  <a class="ink-btn" href={base + beta.file}><DownloadIcon />{beta.label}</a>
+                  <a class={link} href={app.source + "/releases/tag/" + beta.tag}>Release notes ↗</a>
+                </div>
+                {"links" in beta && <div class="flex flex-wrap gap-3">
+                  {beta.links.map(([label, file]) => <a class={link} href={base + file}>{label}</a>)}
+                </div>}
+                <p class="text-xs font-mono text-base-content/70">{releaseLine(beta, "note" in beta ? beta.note : undefined)}</p>
+                <details class="border-t border-base-300 pt-3">
+                  <summary class="cursor-pointer text-sm font-medium">Stable downloads</summary>
+                  <p data-release-note={app.note} class="my-3 text-xs font-mono text-base-content/60 pg-meta">{releaseLines.get(app.id)}</p>
+                  <div class="flex flex-wrap gap-3">
+                    <a class={link} href={app.button.href}>{app.button.label}</a>
+                    {app.links?.filter(l => l.href !== PLACEHOLDER).map(l => <a class={link} href={l.href}>{l.label}</a>)}
+                  </div>
+                </details>
+              </>
             ) : (
               <>
-                <a href={app.button.href === PLACEHOLDER ? undefined : app.button.href} class="ink-btn" aria-disabled={app.button.href === PLACEHOLDER ? "true" : undefined}>
-                  {app.button.icon === "download" ? <DownloadIcon /> : <Glyph name={app.button.icon} size={16} />}{app.button.label}
-                </a>
-                {app.links && (
-                  <div class="flex flex-wrap items-center gap-x-3 gap-y-3">
-                    {app.links.map(l => <a href={l.href === PLACEHOLDER ? undefined : l.href} class={link} aria-disabled={l.href === PLACEHOLDER ? "true" : undefined}>{l.label}</a>)}
-                  </div>
-                )}
+                <span class="ink-btn" aria-disabled="true"><Glyph name={app.button.icon} size={16} />{app.button.label}</span>
+                <p class="text-xs font-mono text-base-content/60">{app.note}</p>
               </>
             )}
           </div>
-          <p data-release-note={app.note} class="text-xs font-mono text-base-content/60 pg-meta">{releaseLines.get(app.id) ?? metaLine(app)}</p>
-        </div>
-      ))}
+        );
+      })}
     </div>
   </section>
 
