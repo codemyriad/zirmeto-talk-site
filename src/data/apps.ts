@@ -82,7 +82,7 @@ export const apps: App[] = [
     button: { label: "Download for Mac", href: "https://cassini.talk/download/mac/Cassini-talk.dmg", icon: "download" },
     version: "",
     note: "Whistle speech model included",
-    links: [{ label: "Latest release details →", href: "https://cassini.talk/download/mac/" }],
+    links: [{ label: "Stable release details →", href: "https://cassini.talk/download/mac/" }],
     width: "half",
     source: "https://github.com/codemyriad/zirmeto-mac",
     tileCaption: "Download",
