@@ -11,13 +11,13 @@ export const latest = {
     label: "Download latest for Mac", file: "Zirmeto-0.1.4-test.30.dmg",
   },
   linux: {
-    tag: "v0.4.5-beta.10", version: "0.4.5-beta.10", publishedAt: "2026-12-18",
+    tag: "v0.4.5-beta.11", version: "0.4.5-beta.11", publishedAt: "2026-12-19",
     links: [
-      ["Ubuntu 26.04 (.deb)", "zirmeto_0.4.5.beta.10.ubuntu26.04_amd64.deb"],
-      ["Debian testing (.deb)", "zirmeto_0.4.5.beta.10.debian-testing_amd64.deb"],
-      ["Fedora 44 (.rpm)", "zirmeto-0.4.5.beta.10-1.fc44.x86_64.rpm"],
-      ["openSUSE Tumbleweed (.rpm)", "zirmeto-0.4.5.beta.10-1.opensuse_tumbleweed.x86_64.rpm"],
-      ["Arch", "zirmeto-0.4.5beta10-1-x86_64.pkg.tar.zst"],
+      ["Ubuntu 26.04 (.deb)", "zirmeto_0.4.5.beta.11.ubuntu26.04_amd64.deb"],
+      ["Debian testing (.deb)", "zirmeto_0.4.5.beta.11.debian-testing_amd64.deb"],
+      ["Fedora 44 (.rpm)", "zirmeto-0.4.5.beta.11-1.fc44.x86_64.rpm"],
+      ["openSUSE Tumbleweed (.rpm)", "zirmeto-0.4.5.beta.11-1.opensuse_tumbleweed.x86_64.rpm"],
+      ["Arch", "zirmeto-0.4.5beta11-1-x86_64.pkg.tar.zst"],
     ],
   },
 };
