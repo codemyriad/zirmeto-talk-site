@@ -52,7 +52,7 @@ export const apps: App[] = [
     version: "0.1.0",
     note: "speech model about 531 MB",
     width: "half",
-    source: "https://github.com/codemyriad/cassini-ios",
+    source: "https://github.com/codemyriad/zirmeto-ios",
     tileCaption: "App Store",
   },
   {
@@ -69,7 +69,7 @@ export const apps: App[] = [
     date: "5 Nov 2026",
     note: "speech model about 530 MB",
     width: "half",
-    source: "https://github.com/codemyriad/cassini-android",
+    source: "https://github.com/codemyriad/zirmeto-android",
     tileCaption: "Google Play or APK",
   },
   {
@@ -84,7 +84,7 @@ export const apps: App[] = [
     note: "Whistle speech model included",
     links: [{ label: "Latest release details →", href: "https://cassini.talk/download/mac/" }],
     width: "half",
-    source: "https://github.com/codemyriad/cassini-mac",
+    source: "https://github.com/codemyriad/zirmeto-mac",
     tileCaption: "Download",
   },
   {
@@ -105,7 +105,7 @@ export const apps: App[] = [
     version: "0.3.0",
     date: "29 Oct 2026",
     width: "half",
-    source: "https://github.com/codemyriad/cassini-gnome",
+    source: "https://github.com/codemyriad/zirmeto-gnome",
     tileCaption: ".deb, .rpm, Arch",
   },
 ];
