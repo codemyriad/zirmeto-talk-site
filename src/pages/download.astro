@@ -3,11 +3,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Glyph from "../components/Glyph.astro";
 import DownloadIcon from "../components/DownloadIcon.astro";
 import NextcloudLogo from "../components/NextcloudLogo.astro";
-import { apps, PLACEHOLDER } from "../data/apps";
-import { betas } from "../data/betas";
-import { loadReleases, releaseLine } from "../lib/release-metadata.mjs";
-
-const releaseLines = await loadReleases(apps);
+import { apps } from "../data/apps";
+import { latest, releaseLine } from "../lib/release-metadata.mjs";
 
 const link = "text-sm text-base-content hover:text-primary transition-colors";
 ---
@@ -19,14 +16,13 @@ const link = "text-sm text-base-content hover:text-primary transition-colors";
   <section class="w-full max-w-7xl mx-auto px-5 md:px-10 lg:px-20 pg-hero flex flex-col items-center text-center gap-6">
     <h1 class="font-bold text-base-content" style="font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.03em">Download <span class="text-primary">Zirmeto</span></h1>
     <p class="text-lg text-base-content/60 text-balance" style="max-width: 38rem">Free and open source on every platform. Recording and transcription stay on the device you install it on.</p>
-    <p class="text-sm text-base-content/60 text-balance" style="max-width: 34rem">Try the latest public betas below. Betas can have bugs. Back up your recordings before switching versions. Choose “Stable downloads” for the last stable release.</p>
   </section>
 
   <section class="w-full max-w-7xl mx-auto px-5 md:px-10 lg:px-20 pg-sec">
     <div class="pg-bento">
       {apps.map((app, i) => {
-        const beta = app.id === "ios" ? null : betas[app.id];
-        const base = beta ? `/download/${app.id}/beta/${beta.tag}/` : "";
+        const release = app.id === "ios" ? null : latest[app.id];
+        const base = release ? `/download/${app.id}/beta/${release.tag}/` : "";
         return (
           <div
             id={app.id}
@@ -46,30 +42,25 @@ const link = "text-sm text-base-content hover:text-primary transition-colors";
               </div>
             </div>
             <p class="text-base text-base-content/60 leading-relaxed">{app.blurb}</p>
-            {beta ? (
+            {release ? (
               <>
-                <div class="flex flex-wrap items-center gap-3">
-                  <a class="ink-btn" href={base + beta.file}><DownloadIcon />{beta.label}</a>
-                  <a class={link} href={app.source + "/releases/tag/" + beta.tag}>Release notes ↗</a>
+                <div class="flex flex-wrap items-start gap-3">
+                  {"links" in release ? (
+                    <details>
+                      <summary class="ink-btn cursor-pointer">Download latest for Linux ▾</summary>
+                      <div class="mt-3 flex flex-col gap-3">
+                        {release.links.map(([label, file]) => <a class={link} href={base + file}>{label}</a>)}
+                      </div>
+                    </details>
+                  ) : (
+                    <a class="ink-btn" href={base + release.file}><DownloadIcon />{release.label}</a>
+                  )}
+                  <a class={link + " py-2"} href={app.source + "/releases/tag/" + release.tag}>Release notes ↗</a>
                 </div>
-                {"links" in beta && <div class="flex flex-wrap gap-3">
-                  {beta.links.map(([label, file]) => <a class={link} href={base + file}>{label}</a>)}
-                </div>}
-                <p class="text-xs font-mono text-base-content/70">{releaseLine(beta, "note" in beta ? beta.note : undefined)}</p>
-                <details class="border-t border-base-300 pt-3">
-                  <summary class="cursor-pointer text-sm font-medium">Stable downloads</summary>
-                  <p data-release-note={app.note} class="my-3 text-xs font-mono text-base-content/60 pg-meta">{releaseLines.get(app.id)}</p>
-                  <div class="flex flex-wrap gap-3">
-                    <a class={link} href={app.button.href}>{app.button.label}</a>
-                    {app.links?.filter(l => l.href !== PLACEHOLDER).map(l => <a class={link} href={l.href}>{l.label}</a>)}
-                  </div>
-                </details>
+                <p class="text-xs font-mono text-base-content/70">{releaseLine(release)}</p>
               </>
             ) : (
-              <>
-                <span class="ink-btn" aria-disabled="true"><Glyph name={app.button.icon} size={16} />{app.button.label}</span>
-                <p class="text-xs font-mono text-base-content/60">{app.note}</p>
-              </>
+              <p class="text-sm font-medium">Coming soon to the App Store</p>
             )}
           </div>
         );
@@ -82,7 +73,7 @@ const link = "text-sm text-base-content hover:text-primary transition-colors";
       <h2 class="text-3xl md:text-4xl font-bold text-base-content">Build it yourself</h2>
       <p class="text-base text-base-content/60 leading-relaxed">Every app is free software under the GPLv3. The source, build steps and release notes are on GitHub.</p>
       <div class="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
-        {apps.filter(app => app.source !== PLACEHOLDER).map(app => <a href={app.source} class={link}>{app.name} ↗</a>)}
+        {apps.map(app => <a href={app.source} class={link}>{app.name} ↗</a>)}
       </div>
     </div>
     <div class="rounded-2xl border border-base-300 px-5 py-4 flex flex-wrap items-center gap-4 mt-4" data-reveal>
@@ -92,25 +83,3 @@ const link = "text-sm text-base-content hover:text-primary transition-colors";
     </div>
   </section>
 </BaseLayout>
-
-<script>
-  import { parseMacRelease, parseMirroredRelease, releaseLine } from "../lib/release-metadata.mjs";
-
-  async function updateReleases() {
-    await Promise.all(["mac", "android", "linux"].map(async platform => {
-      const meta = document.querySelector<HTMLElement>(`#${platform} .pg-meta`);
-      if (!meta) return;
-      try {
-        const endpoint = platform === "mac" ? "appcast.xml" : "release.json";
-        const response = await fetch(`/download/${platform}/${endpoint}`, { cache: "no-cache" });
-        if (!response.ok) return;
-        const release = platform === "mac"
-          ? parseMacRelease(await response.text())
-          : parseMirroredRelease(await response.json(), platform);
-        meta.textContent = releaseLine(release, meta.dataset.releaseNote);
-      } catch { /* The static build already contains verified release metadata. */ }
-    }));
-  }
-  updateReleases();
-  document.addEventListener("astro:page-load", updateReleases);
-</script>
