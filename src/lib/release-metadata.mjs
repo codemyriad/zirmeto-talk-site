@@ -2,9 +2,8 @@
 // Keep all package links and their displayed metadata together in one revision.
 export const latest = {
   android: {
-    tag: "android-internal-69", version: "0.4.3-beta.9", publishedAt: "2026-12-16", size: 106424507,
-    label: "Download latest APK", file: "cassini-android-0.4.3-beta.9-arm64-v8a.apk",
-    note: "Installs as Cassini talk on 64-bit ARM devices.",
+    tag: "android-internal-79", version: "0.4.3-beta.19", publishedAt: "2026-12-22", size: 66028850,
+    label: "Download latest APK", file: "zirmeto-android-0.4.3-beta.19-arm64-v8a.apk",
   },
   mac: {
     tag: "v0.1.4-beta.30", version: "0.1.4-beta.30", publishedAt: "2026-12-18", size: 109749071,
