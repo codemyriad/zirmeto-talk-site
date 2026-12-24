@@ -13,6 +13,11 @@ export interface App {
   /** Facts in this card are not confirmed yet. */
   placeholder?: boolean;
   source: string;
+  /** Official store listing, when available. */
+  store?: {
+    label: string;
+    href: string;
+  };
   /** Home's platform tile caption. */
   tileCaption: string;
 }
@@ -27,6 +32,10 @@ export const apps: App[] = [
     blurb: "Pause and finish from the Lock Screen, read beside your library in split view on iPad, and keep recording with the screen off.",
     width: "half",
     source: "https://github.com/codemyriad/zirmeto-ios",
+    store: {
+      label: "Download on the App Store",
+      href: "https://apps.apple.com/us/app/zirmeto/id6848286173",
+    },
     tileCaption: "App Store",
   },
   {
@@ -38,6 +47,10 @@ export const apps: App[] = [
     blurb: "Read a live draft while it transcribes, with the speakers shown as they appear. Stop at any point and pick up from the last checkpoint.",
     width: "half",
     source: "https://github.com/codemyriad/zirmeto-android",
+    store: {
+      label: "Get it on Google Play",
+      href: "https://play.google.com/store/apps/details?id=io.codemyriad.zirmeto",
+    },
     tileCaption: "Google Play or APK",
   },
   {
